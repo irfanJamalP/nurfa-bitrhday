@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NurFlix — Happy Birthday! 🎂</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@300;400;600;700;900&family=Playfair+Display:ital,wght@0,700;1,400&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- ============ LOGIN GATE ============ -->
+  <div id="loginGate" class="login-gate">
+    <div class="login-bg-glow"></div>
+    <canvas id="loginParticles" class="login-canvas"></canvas>
+
+    <div class="login-box">
+      <!-- Logo -->
+      <div class="login-logo">
+        <span class="login-logo-n">N</span><span class="login-logo-text">urFlix</span>
+      </div>
+      <p class="login-tagline">🔒 Halaman ini hanya untuk kamu ✨</p>
+
+      <form id="loginForm" class="login-form" onsubmit="handleLogin(event)" autocomplete="off">
+        <!-- Name Field -->
+        <div class="login-field">
+          <label class="login-label">Nama Kamu</label>
+          <div class="input-wrapper">
+            <span class="input-icon">👤</span>
+            <input id="loginName" type="text" class="login-input" placeholder="nurfaddilah" autocomplete="off" />
+          </div>
+        </div>
+
+        <!-- Password Field -->
+        <div class="login-field">
+          <label class="login-label">Password Rahasia</label>
+          <div class="input-wrapper">
+            <span class="input-icon">🔑</span>
+            <input id="loginPass" type="password" class="login-input" placeholder="ketikaja123"
+              autocomplete="new-password" />
+            <button type="button" class="toggle-pass" id="togglePass" onclick="togglePassword()"
+              tabindex="-1">👁</button>
+          </div>
+        </div>
+
+        <!-- Error message -->
+        <p class="login-error" id="loginError"></p>
+
+        <!-- Submit -->
+        <button type="submit" class="login-btn" id="loginBtn">
+          <span class="login-btn-text">▶ Masuk ke NurFlix</span>
+          <span class="login-btn-loader" id="loginLoader"></span>
+        </button>
+      </form>
+
+      <p class="login-hint">💡 <em>Hint: kamu pasti tahu kata sihirnya</em> 😉</p>
+    </div>
+  </div>
+
+  <!-- Particle Canvas -->
+  <canvas id="particles"></canvas>
+
+  <!-- ============ SPLASH SCREEN ============ -->
+  <div id="splash" class="splash">
+    <div class="splash-logo">
+      <span class="splash-n">N</span>
+    </div>
+    <div class="splash-bar"></div>
+  </div>
+
+  <!-- ============ NAVBAR ============ -->
+  <nav class="navbar">
+    <div class="nav-logo">
+      <span class="logo-text">NurFlix</span>
+    </div>
+    <div class="nav-links">
+      <a href="#hero">Beranda</a>
+      <a href="#gallery">Galeri</a>
+      <a href="#video">Video</a>
+      <a href="#wishes">Pesan</a>
+      <a href="#about">Tentang Dia</a>
+    </div>
+    <div class="nav-profile">
+      <div class="nav-avatar">👸</div>
+      <span class="nav-name">Nurfa</span>
+    </div>
+  </nav>
+
+  <!-- ============ HERO SECTION ============ -->
+  <section id="hero" class="hero">
+    <div class="hero-bg-glow"></div>
+    <div class="hero-content">
+      <div class="hero-badge">🎂 SPESIAL HARI INI</div>
+      <h1 class="hero-title">
+        Selamat Ulang Tahun,<br />
+        <span class="hero-name">Nurfa</span> ✨
+      </h1>
+      <p class="hero-subtitle">
+        Hari ini hari yang paling istimewa, karena kamu lahir ke dunia 🌸
+      </p>
+      <div class="hero-meta">
+        <span class="meta-item">🎬 Edisi Spesial</span>
+        <span class="meta-dot">•</span>
+        <span class="meta-item">💕 Penuh Cinta</span>
+        <span class="meta-dot">•</span>
+        <span class="meta-item">✨ Satu Tahun Lebih Cantik</span>
+      </div>
+      <div class="hero-buttons">
+        <button class="btn-play" onclick="openMessage()">
+          <span class="btn-icon">▶</span> Putar Pesan
+        </button>
+        <button class="btn-more" onclick="document.getElementById('gallery').scrollIntoView({behavior:'smooth'})">
+          <span class="btn-icon">ℹ</span> Lihat Galeri
+        </button>
+      </div>
+    </div>
+    <div class="hero-poster">
+      <div class="poster-frame">
+        <div class="photo-slot hero-photo" onclick="openPhoto(0)">
+          <img src="photos/WhatsApp Image 2026-03-02 at 23.48.51.jpeg" alt="Foto Nurfa" />
+          <div class="photo-overlay"><span>🔍 Lihat</span></div>
+        </div>
+        <div class="poster-label">THE BIRTHDAY GIRL ⭐</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TRENDING ROW ============ -->
+  <section class="trending-row">
+    <h2 class="row-title">📌 Momen Terbaik Bersamanya</h2>
+    <div class="row-track" id="rowTrack">
+
+      <div class="card" onclick="openPhoto(0)">
+        <div class="card-thumb">
+          <img src="photos/WhatsApp Image 2026-03-02 at 23.48.51.jpeg" alt="Momen 1" />
+          <div class="card-overlay">
+            <div class="card-title">Momen Bahagia #1</div>
+            <p class="card-desc">Kenangan yang selalu diingat 💖</p>
+            <div class="card-actions">
+              <button class="card-btn">▶ Lihat</button>
+              <button class="card-btn outline">♡ Suka</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" onclick="openPhoto(1)">
+        <div class="card-thumb">
+          <img src="photos/WhatsApp Image 2026-03-02 at 23.48.53.jpeg" alt="Momen 2" />
+          <div class="card-overlay">
+            <div class="card-title">Momen Bahagia #2</div>
+            <p class="card-desc">Senyum yang bikin hati adem 🌸</p>
+            <div class="card-actions">
+              <button class="card-btn">▶ Lihat</button>
+              <button class="card-btn outline">♡ Suka</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" onclick="openPhoto(2)">
+        <div class="card-thumb">
+          <img src="photos/WhatsApp Image 2026-03-02 at 23.48.54.jpeg" alt="Momen 3" />
+          <div class="card-overlay">
+            <div class="card-title">Momen Bahagia #3</div>
+            <p class="card-desc">Cerita yang tak terlupakan 🌺</p>
+            <div class="card-actions">
+              <button class="card-btn">▶ Lihat</button>
+              <button class="card-btn outline">♡ Suka</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" onclick="openPhoto(3)">
+        <div class="card-thumb">
+          <img src="photos/WhatsApp Image 2026-03-02 at 23.48.52.jpeg" alt="Momen 4" />
+          <div class="card-overlay">
+            <div class="card-title">Momen Bahagia #4</div>
+            <p class="card-desc">Cahaya yang selalu bersinar 🌟</p>
+            <div class="card-actions">
+              <button class="card-btn">▶ Lihat</button>
+              <button class="card-btn outline">♡ Suka</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" onclick="openPhoto(4)">
+        <div class="card-thumb">
+          <img src="photos/WhatsApp Image 2026-03-02 at 23.48.43.jpeg" alt="Momen 5" />
+          <div class="card-overlay">
+            <div class="card-title">Momen Bahagia #5</div>
+            <p class="card-desc">Tawa yang bikin dunia cerah ☀️</p>
+            <div class="card-actions">
+              <button class="card-btn">▶ Lihat</button>
+              <button class="card-btn outline">♡ Suka</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" onclick="openPhoto(5)">
+        <div class="card-thumb">
+          <img src="photos/WhatsApp Image 2026-03-02 at 23.48.41.jpeg" alt="Momen 6" />
+          <div class="card-overlay">
+            <div class="card-title">Momen Bahagia #6</div>
+            <p class="card-desc">Waktu indah yang tak ternilai 💎</p>
+            <div class="card-actions">
+              <button class="card-btn">▶ Lihat</button>
+              <button class="card-btn outline">♡ Suka</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" onclick="openPhoto(6)">
+        <div class="card-thumb">
+          <img src="photos/WhatsApp Image 2026-03-02 at 23.48.52 (1).jpeg" alt="Momen 7" />
+          <div class="card-overlay">
+            <div class="card-title">Momen Bahagia #7</div>
+            <p class="card-desc">Kebersamaan yang berharga 🤗</p>
+            <div class="card-actions">
+              <button class="card-btn">▶ Lihat</button>
+              <button class="card-btn outline">♡ Suka</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" onclick="openPhoto(7)">
+        <div class="card-thumb">
+          <img src="photos/WhatsApp Image 2026-03-02 at 23.48.52 (2).jpeg" alt="Momen 8" />
+          <div class="card-overlay">
+            <div class="card-title">Momen Bahagia #8</div>
+            <p class="card-desc">Kecantikan yang alami 🌷</p>
+            <div class="card-actions">
+              <button class="card-btn">▶ Lihat</button>
+              <button class="card-btn outline">♡ Suka</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" onclick="openPhoto(8)">
+        <div class="card-thumb">
+          <img src="photos/WhatsApp Image 2026-03-02 at 23.48.53 (1).jpeg" alt="Momen 9" />
+          <div class="card-overlay">
+            <div class="card-title">Momen Bahagia #9</div>
+            <p class="card-desc">Pesona yang memukau ✨</p>
+            <div class="card-actions">
+              <button class="card-btn">▶ Lihat</button>
+              <button class="card-btn outline">♡ Suka</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" onclick="openPhoto(9)">
+        <div class="card-thumb">
+          <img src="photos/WhatsApp Image 2026-03-02 at 23.48.53 (2).jpeg" alt="Momen 10" />
+          <div class="card-overlay">
+            <div class="card-title">Momen Bahagia #10</div>
+            <p class="card-desc">Sisi indah yang tak terlupakan 💫</p>
+            <div class="card-actions">
+              <button class="card-btn">▶ Lihat</button>
+              <button class="card-btn outline">♡ Suka</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" onclick="openPhoto(10)">
+        <div class="card-thumb">
+          <img src="photos/WhatsApp Image 2026-03-02 at 23.48.54 (1).jpeg" alt="Momen 11" />
+          <div class="card-overlay">
+            <div class="card-title">Momen Bahagia #11</div>
+            <p class="card-desc">Ekspresi yang menggemaskan 🥰</p>
+            <div class="card-actions">
+              <button class="card-btn">▶ Lihat</button>
+              <button class="card-btn outline">♡ Suka</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" onclick="openPhoto(11)">
+        <div class="card-thumb">
+          <img src="photos/WhatsApp Image 2026-03-02 at 23.48.54 (2).jpeg" alt="Momen 12" />
+          <div class="card-overlay">
+            <div class="card-title">Momen Bahagia #12</div>
+            <p class="card-desc">Momen tak terlupakan 🌟</p>
+            <div class="card-actions">
+              <button class="card-btn">▶ Lihat</button>
+              <button class="card-btn outline">♡ Suka</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" onclick="openPhoto(12)">
+        <div class="card-thumb">
+          <img src="photos/WhatsApp Image 2026-03-02 at 23.48.55.jpeg" alt="Momen 13" />
+          <div class="card-overlay">
+            <div class="card-title">Momen Bahagia #13</div>
+            <p class="card-desc">Penutup yang sempurna 💖</p>
+            <div class="card-actions">
+              <button class="card-btn">▶ Lihat</button>
+              <button class="card-btn outline">♡ Suka</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <button class="row-nav row-prev" onclick="scrollRow(-1)">‹</button>
+    <button class="row-nav row-next" onclick="scrollRow(1)">›</button>
+  </section>
+
+  <!-- ============ GALLERY GRID ============ -->
+  <section id="gallery" class="gallery-section">
+    <h2 class="section-title">🎬 Galeri Foto Istimewa</h2>
+    <p class="section-sub">Kumpulan momen terbaik yang diabadikan</p>
+    <div class="gallery-grid">
+
+      <div class="gallery-item big" onclick="openPhoto(0)">
+        <img src="photos/WhatsApp Image 2026-03-02 at 23.48.51.jpeg" alt="Foto 1" />
+        <div class="gallery-overlay"><span class="gallery-label">⭐ Featured</span></div>
+      </div>
+
+      <div class="gallery-item" onclick="openPhoto(1)">
+        <img src="photos/WhatsApp Image 2026-03-02 at 23.48.53.jpeg" alt="Foto 2" />
+        <div class="gallery-overlay"><span class="gallery-label">Momen #2</span></div>
+      </div>
+
+      <div class="gallery-item" onclick="openPhoto(2)">
+        <img src="photos/WhatsApp Image 2026-03-02 at 23.48.54.jpeg" alt="Foto 3" />
+        <div class="gallery-overlay"><span class="gallery-label">Momen #3</span></div>
+      </div>
+
+      <div class="gallery-item" onclick="openPhoto(3)">
+        <img src="photos/WhatsApp Image 2026-03-02 at 23.48.52.jpeg" alt="Foto 4" />
+        <div class="gallery-overlay"><span class="gallery-label">Momen #4</span></div>
+      </div>
+
+      <div class="gallery-item" onclick="openPhoto(4)">
+        <img src="photos/WhatsApp Image 2026-03-02 at 23.48.43.jpeg" alt="Foto 5" />
+        <div class="gallery-overlay"><span class="gallery-label">Momen #5</span></div>
+      </div>
+
+      <div class="gallery-item" onclick="openPhoto(5)">
+        <img src="photos/WhatsApp Image 2026-03-02 at 23.48.41.jpeg" alt="Foto 6" />
+        <div class="gallery-overlay"><span class="gallery-label">Momen #6</span></div>
+      </div>
+
+    </div>
+
+    <!-- Second gallery row -->
+    <div class="gallery-grid" style="margin-top:10px;">
+
+      <div class="gallery-item" onclick="openPhoto(6)">
+        <img src="photos/WhatsApp Image 2026-03-02 at 23.48.52 (1).jpeg" alt="Foto 7" />
+        <div class="gallery-overlay"><span class="gallery-label">Momen #7</span></div>
+      </div>
+
+      <div class="gallery-item" onclick="openPhoto(7)">
+        <img src="photos/WhatsApp Image 2026-03-02 at 23.48.52 (2).jpeg" alt="Foto 8" />
+        <div class="gallery-overlay"><span class="gallery-label">Momen #8</span></div>
+      </div>
+
+      <div class="gallery-item" onclick="openPhoto(8)">
+        <img src="photos/WhatsApp Image 2026-03-02 at 23.48.53 (1).jpeg" alt="Foto 9" />
+        <div class="gallery-overlay"><span class="gallery-label">Momen #9</span></div>
+      </div>
+
+      <div class="gallery-item big" onclick="openPhoto(9)">
+        <img src="photos/WhatsApp Image 2026-03-02 at 23.48.53 (2).jpeg" alt="Foto 10" />
+        <div class="gallery-overlay"><span class="gallery-label">⭐ Featured #2</span></div>
+      </div>
+
+      <div class="gallery-item" onclick="openPhoto(10)">
+        <img src="photos/WhatsApp Image 2026-03-02 at 23.48.54 (1).jpeg" alt="Foto 11" />
+        <div class="gallery-overlay"><span class="gallery-label">Momen #11</span></div>
+      </div>
+
+      <div class="gallery-item" onclick="openPhoto(11)">
+        <img src="photos/WhatsApp Image 2026-03-02 at 23.48.54 (2).jpeg" alt="Foto 12" />
+        <div class="gallery-overlay"><span class="gallery-label">Momen #12</span></div>
+      </div>
+
+      <div class="gallery-item" onclick="openPhoto(12)">
+        <img src="photos/WhatsApp Image 2026-03-02 at 23.48.55.jpeg" alt="Foto 13" />
+        <div class="gallery-overlay"><span class="gallery-label">Momen #13</span></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============ VIDEO SECTION ============ -->
+  <section id="video" class="video-section">
+    <h2 class="section-title">🎥 Video Spesial</h2>
+    <p class="section-sub">Momen bergerak yang paling berkesan</p>
+    <div class="video-wrapper">
+      <div class="video-netflix-card">
+        <div class="video-badge">▶ EKSKLUSIF</div>
+        <video id="mainVideo" src="photos/WhatsApp Video 2026-03-02 at 23.49.00.mp4" controls playsinline
+          poster=""></video>
+        <div class="video-info">
+          <h3 class="video-title">🌟 Momen Video Istimewa</h3>
+          <p class="video-desc">Video kenangan yang diabadikan khusus untukmu, Nurfa 💕</p>
+          <div class="video-tags">
+            <span class="vtag">💖 Spesial</span>
+            <span class="vtag">🎂 Ulang Tahun</span>
+            <span class="vtag">✨ Kenangan</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ WISHES SECTION ============ -->
+  <section id="wishes" class="wishes-section">
+    <h2 class="section-title">💌 Pesan & Doa Untukmu</h2>
+    <p class="section-sub">Dari hati yang paling dalam...</p>
+    <div class="wishes-grid">
+
+      <div class="wish-card" style="--delay:0s">
+        <div class="wish-icon">🎂</div>
+        <h3>Selamat Ulang Tahun!</h3>
+        <p>Happy birthday, Nurfa! Di hari yang spesial ini, semoga semua doa dan impianmu terkabul. Kamu layak
+          mendapatkan semua kebaikan di dunia ini. 🎊</p>
+      </div>
+
+      <div class="wish-card" style="--delay:0.15s">
+        <div class="wish-icon">🌸</div>
+        <h3>Semakin Cantik</h3>
+        <p>Setiap tahun kamu semakin cantik, semakin dewasa, semakin bijaksana. Semoga hari-harimu selalu dipenuhi
+          senyum dan kebahagiaan yang tak terbatas. 🌷</p>
+      </div>
+
+      <div class="wish-card" style="--delay:0.3s">
+        <div class="wish-icon">✨</div>
+        <h3>Selalu Bercahaya</h3>
+        <p>Seperti bintang yang selalu bersinar, semoga cahayamu tidak pernah padam. Teruslah bersinar dan menginspirasi
+          orang-orang di sekitarmu. ⭐</p>
+      </div>
+
+      <div class="wish-card" style="--delay:0.45s">
+        <div class="wish-icon">💪</div>
+        <h3>Sukses Selalu</h3>
+        <p>Semoga di usiamu yang baru ini, langkahmu semakin mantap menuju impianmu. Semua usahamu akan berbuah manis,
+          insyaAllah. 🏆</p>
+      </div>
+
+      <div class="wish-card" style="--delay:0.6s">
+        <div class="wish-icon">💕</div>
+        <h3>Penuh Cinta</h3>
+        <p>Kamu adalah seseorang yang sangat berharga. Semoga hidupmu selalu dipenuhi cinta, kasih sayang, dan
+          orang-orang yang tulus menyayangimu. 💖</p>
+      </div>
+
+      <div class="wish-card" style="--delay:0.75s">
+        <div class="wish-icon">🌺</div>
+        <h3>Sehat Selalu</h3>
+        <p>Doa terbesar untukmu adalah kesehatan dan keselamatan. Semoga Allah selalu menjaga dan melindungimu di
+          manapun kamu berada. Aamiin. 🤲</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============ ABOUT SECTION ============ -->
+  <section id="about" class="about-section">
+    <div class="about-container">
+      <div class="about-poster" onclick="openPhoto(0)">
+        <img src="photos/WhatsApp Image 2026-03-02 at 23.48.51.jpeg" alt="Nurfa" />
+        <div class="about-rating">⭐ SPESIAL</div>
+      </div>
+      <div class="about-info">
+        <div class="about-badge">🎬 Profil Utama</div>
+        <h2 class="about-name">Nurfa</h2>
+        <p class="about-tagline">"Sosok yang membuat hari-hari saya menjadi lebih berwarna"</p>
+        <div class="about-stats">
+          <div class="stat">
+            <span class="stat-num">13</span>
+            <span class="stat-label">Foto Istimewa</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num">100%</span>
+            <span class="stat-label">Kecantikan Hati</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num">💯</span>
+            <span class="stat-label">Perempuan Terbaik</span>
+          </div>
+        </div>
+        <p class="about-desc">
+          Setiap orang memiliki keistimewaannya masing-masing, dan kamu adalah salah satu yang paling istimewa. Hari ini
+          dunia merayakan hari lahirmu — hari di mana seseorang yang luar biasa hadir di muka bumi ini. 🌍
+        </p>
+        <div class="about-genres">
+          <span class="genre-tag">💖 Penyayang</span>
+          <span class="genre-tag">✨ Bercahaya</span>
+          <span class="genre-tag">🌸 Cantik</span>
+          <span class="genre-tag">💪 Kuat</span>
+          <span class="genre-tag">😂 Lucu</span>
+          <span class="genre-tag">🧠 Cerdas</span>
+        </div>
+        <button class="btn-play about-btn" onclick="openMessage()">
+          <span class="btn-icon">▶</span> Baca Pesan Spesial
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="footer-logo">NurFlix</div>
+    <p class="footer-text">Dibuat dengan 💖 khusus untuk Nurfa</p>
+    <p class="footer-copy">© 2026 NurFlix | All Rights Reserved for You 🌸</p>
+  </footer>
+
+  <!-- ============ BIRTHDAY MESSAGE MODAL ============ -->
+  <div id="messageModal" class="modal" onclick="closeMessage(event)">
+    <div class="modal-box message-box">
+      <button class="modal-close" onclick="closeMessage()">✕</button>
+      <div class="message-content">
+        <div class="message-icon">🎂</div>
+        <h2 class="message-title">Selamat Ulang Tahun, Nurfa! 🥳</h2>
+        <div class="message-letter">
+          <p>Hai Nurfa,</p>
+          <br />
+          <p>
+            Di hari yang sangat istimewa ini, aku ingin menyampaikan dari ujung jantung yang paling dalam —
+            <strong>Selamat Ulang Tahun!</strong> 🎉
+          </p>
+          <br />
+          <p>
+            Semoga di usiamu yang baru ini, kamu selalu diberikan kesehatan, kebahagiaan, dan keberkahan yang melimpah.
+            Semoga setiap doa dan harapanmu menjadi kenyataan yang indah. 🌸
+          </p>
+          <br />
+          <p>
+            Teruslah menjadi dirimu yang luar biasa ini. Jangan pernah berhenti bermimpi, karena kamu berhak mendapatkan
+            yang terbaik dari kehidupan ini. ✨
+          </p>
+          <br />
+          <p>
+            Dengan segenap doa dan kasih sayang,<br />
+            <strong>Seseorang yang peduli padamu 💕</strong>
+          </p>
+        </div>
+        <button class="btn-play modal-btn" onclick="closeMessage()">
+          <span class="btn-icon">💖</span> Makasih, So Sweet!
+        </button>
+      </div>
+      <div class="message-confetti" id="confettiArea"></div>
+    </div>
+  </div>
+
+  <!-- ============ PHOTO LIGHTBOX ============ -->
+  <div id="lightbox" class="modal lightbox" onclick="closeLightbox(event)">
+    <div class="lightbox-box">
+      <button class="modal-close" onclick="closeLightbox()">✕</button>
+      <img id="lightboxImg" src="" alt="Photo" />
+      <button class="lb-nav lb-prev" onclick="lightboxNav(-1, event)">‹</button>
+      <button class="lb-nav lb-next" onclick="lightboxNav(1, event)">›</button>
+      <div class="lb-counter" id="lbCounter">1 / 13</div>
+    </div>
+  </div>
+
+  <script src="main.js"></script>
+</body>
+
+</html>
