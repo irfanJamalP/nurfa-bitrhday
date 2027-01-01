@@ -1,4 +1,4 @@
-# 🎬 NurFlix — Panduan Cara Menggunakan Website
+# 🎬 Netflix theme hbd — Panduan Cara Menggunakan Website
 
 ## 📁 Struktur Folder
 ```
